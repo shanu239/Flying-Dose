@@ -95,7 +95,7 @@ body{position:relative}
 .fcta .stk2{width:clamp(170px,19vw,300px);transform:rotate(-4deg);transition:transform .5s cubic-bezier(.34,1.56,.64,1);filter:drop-shadow(0 14px 18px rgba(30,18,54,.25))}
 .fcta:hover .stk2,.fcta:focus-visible .stk2{transform:rotate(2deg) scale(1.07)}
 .fcta:hover .hand{animation-duration:.5s}
-@media(max-width:800px){.fcta{position:relative;right:auto;bottom:auto;margin:26px auto 0;justify-content:center}}
+@media(max-width:800px){.fcta{position:relative;right:auto;bottom:auto;margin:26px auto 0;justify-content:center}.fcta .hand{position:absolute;right:calc(100% + 6px);top:0;bottom:0;margin:auto 0;width:clamp(52px,20vw,70px)}}
 @media(max-width:800px){.hero{min-height:auto;padding:120px 0 min(78vw,380px);place-items:start center}}
 </style>
 <section class="hero stk" id="top">
@@ -138,7 +138,11 @@ body{position:relative}
 .pane.on{opacity:1;transform:none;z-index:2}
 .pane.out{opacity:0;transform:scale(.96)}
 .pill{position:absolute;z-index:3;left:50%;bottom:28px;transform:translateX(-50%);background:var(--sun);color:var(--ink);font:400 20px Anton,sans-serif;text-transform:uppercase;padding:8px 18px;white-space:nowrap;transition:background .4s}
-@media(max-width:900px){.ways{grid-template-columns:1fr}.ways .l{padding:64px 20px}.ways .r{min-height:560px}}
+.it .mfig{display:none;position:relative;max-width:440px;margin:0 0 24px;opacity:0;transform:translateY(10px);transition:opacity .5s .15s,transform .6s var(--ease) .15s}
+.it .mfig img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 58%}
+.it .mfig .pill{bottom:16px;font-size:18px;padding:6px 14px}
+.it.on .mfig{opacity:1;transform:none}
+@media(max-width:900px){.ways{grid-template-columns:1fr}.ways .l{padding:64px 20px}.ways .r{display:none}.it .mfig{display:block}}
 </style>
 <section class="ways sec stk" id="ways">
 <div class="l">
@@ -246,13 +250,13 @@ body{position:relative}
 .track figure:hover img{transform:scale(1.08)}
 .track figcaption{position:absolute;left:10px;bottom:10px;background:var(--sun);color:var(--ink);font:400 15px Anton,sans-serif;text-transform:uppercase;padding:4px 10px;transform:translateY(140%);transition:transform .5s var(--ease)}
 .track figure:hover figcaption{transform:none}
-@media(max-width:860px){.fg{grid-template-columns:1fr}.fest .top{margin-top:-60px}}
+@media(max-width:860px){.fg{grid-template-columns:1fr}.fest .top{margin-top:-60px;text-align:center}.fest .top span{white-space:nowrap}.fg>div:last-child{text-align:center}.fest .lead{margin-left:auto;margin-right:auto}}
 </style>
 <section class="fest sec stk" id="fest">
 <div class="burst" aria-hidden="true"></div>
 <div class="giant" aria-hidden="true"><span>Flying Dosé Fest</span></div>
 <div class="wrap">
-<p class="top rv">FDS / Social presents · 09 Jan 2027 · Suchitra Film Society</p>
+<p class="top rv"><span>FDS / Social presents ·</span> <span>09 Jan 2027 ·</span> <span>Suchitra Film Society</span></p>
 <div class="fg">
 <div class="flogo"><img src="img/fest-logo.png" alt="Flying Dosé Fest — Bengaluru Youth Festival logo"></div>
 <div>
@@ -384,7 +388,7 @@ requestAnimationFrame(()=>setTimeout(()=>hero.classList.add('in'),60));
 /* accordion */
 const W=[['FDC / Club','Create & Connect','A year-round hub for creators to meet, learn, collaborate and experiment.','wip','club','Work in Progress'],['FDF / Films','Watch & Feel','Original, internet-native entertainment, series and stories made to stay with you.','nw','films',"It's Not Working Out"],['FDP / Pan','Watch & Support','A direct-to-audience launch pad for independent work with a longer life.','nee','pan','Nee Nadeva Daariyanu'],['FDS / Social','Meet IRL','The annual gathering where screen, ideas, performance and people collide.','btw','social','In Between the Lines']];
 const acc=document.getElementById('acc'),stage=document.getElementById('stage'),pill=document.getElementById('pill');
-acc.innerHTML=W.map(([c,t,d],i)=>`<div class="it" data-i="${i}"><button aria-expanded="false" aria-controls="bd${i}" id="bt${i}"><span class="code">${c}</span><span class="t">${t}</span><svg class="ar" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L32 8 M12 8 H32 V28"/></svg></button><div class="bd" id="bd${i}" role="region" aria-labelledby="bt${i}"><div><p>${d}</p></div></div><span class="bar"></span></div>`).join('');
+acc.innerHTML=W.map(([c,t,d,,k,n],i)=>`<div class="it" data-i="${i}"><button aria-expanded="false" aria-controls="bd${i}" id="bt${i}"><span class="code">${c}</span><span class="t">${t}</span><svg class="ar" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 32 L32 8 M12 8 H32 V28"/></svg></button><div class="bd" id="bd${i}" role="region" aria-labelledby="bt${i}"><div><p>${d}</p><div class="mfig"><img src="img/acc-${k}.jpg" alt="${n} — Flying Dosé posters" decoding="async"><span class="pill" aria-hidden="true">${n}</span></div></div></div><span class="bar"></span></div>`).join('');
 stage.innerHTML=W.map(w=>`<div class="pane"><img src="img/acc-${w[4]}.jpg" alt="${w[5]} — Flying Dosé posters"></div>`).join('');
 const its=[...acc.querySelectorAll('.it')],sts=[...stage.children];
 let cur=-1,timer=null,t0=0,DUR=6000,inView=false;
